@@ -1,0 +1,1166 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.5, user-scalable=yes">
+    <title>紫苑継嗣 公式ブログ</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            background: #f2efe8;
+            font-family: 'PingFang SC', 'Microsoft YaHei', 'WenQuanYi Micro Hei', 'Helvetica Neue', Arial, sans-serif;
+            color: #2d2d2d;
+            line-height: 1.7;
+            padding: 1.5rem 1rem;
+        }
+        .blog-wrapper {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 36px 36px 20px 20px;
+            box-shadow: 0 15px 30px rgba(0,0,0,0.08);
+            overflow: hidden;
+        }
+        .blog-header {
+            background: #2d3e4f;
+            padding: 2rem 2.5rem 1.2rem;
+            color: #f0e9de;
+        }
+        .blog-header h1 {
+            font-size: 2.4rem;
+            font-weight: 400;
+            letter-spacing: 3px;
+            font-family: 'Times New Roman', serif;
+            margin-bottom: 0.2rem;
+            text-shadow: 2px 2px 3px rgba(0,0,0,0.2);
+        }
+        .blog-header .subhead {
+            font-size: 0.95rem;
+            opacity: 0.8;
+            border-left: 2px solid #b0a28a;
+            padding-left: 1rem;
+        }
+        .layout {
+            display: flex;
+            flex-wrap: wrap;
+        }
+        aside {
+            width: 280px;
+            background: #faf9f7;
+            padding: 2rem 1.5rem;
+            border-right: 1px solid #ddd8ce;
+        }
+        main {
+            flex: 1;
+            min-width: 300px;
+            padding: 2rem 2rem 2.5rem;
+            background: white;
+        }
+        .author-card {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+        .author-avatar {
+            width: 110px;
+            height: 110px;
+            border-radius: 50%;
+            background: #b9b0a3;
+            margin: 0 auto 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+            color: #4e4134;
+            border: 3px solid #cbb59b;
+        }
+        .author-name {
+            font-size: 1.6rem;
+            font-weight: 500;
+            font-family: 'Times New Roman', serif;
+            margin-bottom: 0.2rem;
+        }
+        .author-name small {
+            font-size: 0.8rem;
+            font-family: sans-serif;
+            color: #7d6e5c;
+            display: block;
+        }
+        .author-bio {
+            font-size: 0.9rem;
+            color: #4e4a44;
+            margin: 0.8rem 0;
+            padding: 0 0.5rem;
+        }
+        .author-stat {
+            font-size: 0.85rem;
+            color: #937b64;
+            border-top: 1px dotted #d2c9bc;
+            border-bottom: 1px dotted #d2c9bc;
+            padding: 0.5rem 0;
+        }
+        .page-nav {
+            display: flex;
+            gap: 2rem;
+            margin-bottom: 2rem;
+            border-bottom: 2px solid #e5ded5;
+            padding-bottom: 0.5rem;
+            flex-wrap: wrap;
+        }
+        .page-nav a {
+            font-size: 1.3rem;
+            color: #5d5147;
+            text-decoration: none;
+            cursor: pointer;
+            padding: 0.2rem 1rem;
+            border-radius: 40px;
+            transition: 0.1s;
+        }
+        .page-nav a.active {
+            background: #a5836a;
+            color: white;
+        }
+        .page-nav a:hover {
+            background: #e4d9cd;
+        }
+        .toolbar {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-bottom: 1.5rem;
+            align-items: center;
+        }
+        .search-box {
+            flex: 1;
+            min-width: 180px;
+        }
+        .search-box input {
+            width: 100%;
+            padding: 0.7rem 1rem;
+            border-radius: 60px;
+            border: 1px solid #cec3b6;
+            background: white;
+            font-size: 0.9rem;
+            transition: 0.1s;
+        }
+        .search-box input:focus {
+            outline: none;
+            border-color: #a5836a;
+            box-shadow: 0 0 0 2px rgba(165, 131, 106, 0.2);
+        }
+        .sort-btn {
+            background: #e7dfd5;
+            border: 1px solid #b7a794;
+            border-radius: 40px;
+            padding: 0.7rem 1.2rem;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: 0.1s;
+            white-space: nowrap;
+            color: #3f3a33;
+        }
+        .sort-btn:hover {
+            background: #dacfc1;
+        }
+        .hint {
+            color: #ac9f91;
+            font-size: 0.8rem;
+            margin-bottom: 0.8rem;
+            padding-left: 0.5rem;
+        }
+        .blog-post, .letter-item {
+            margin-bottom: 2rem;
+            border-bottom: 1px solid #e5ded5;
+            padding-bottom: 1.8rem;
+        }
+        .post-header {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: baseline;
+            gap: 0.8rem 1.5rem;
+            margin-bottom: 0.5rem;
+        }
+        .post-title {
+            font-size: 1.7rem;
+            font-weight: 450;
+            font-family: 'Times New Roman', serif;
+            color: #3f3a33;
+            cursor: pointer;
+            transition: color 0.1s;
+        }
+        .post-title:hover {
+            color: #a56942;
+        }
+        .post-date {
+            color: #9a8b7b;
+            font-size: 0.9rem;
+            letter-spacing: 0.5px;
+            background: #f6f1ea;
+            padding: 0.2rem 0.8rem;
+            border-radius: 40px;
+        }
+        .post-full {
+            display: none;
+            margin-top: 1.2rem;
+            padding: 1.2rem 1.5rem;
+            background: #faf6f2;
+            border-radius: 24px;
+            font-size: 1rem;
+            line-height: 1.8;
+            white-space: pre-wrap;
+            border-left: 5px solid #9f8978;
+            overflow: hidden;
+        }
+        .post-full.show {
+            display: block;
+        }
+        .post-full img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+        .float-img {
+            float: left;
+            margin: 0 1rem 0.5rem 0;
+            width: 100px;
+            shape-outside: circle(50%);
+        }
+        .signature-img {
+            margin-top: 1.5rem;
+            text-align: center;
+            border-top: 1px dashed #c0b09a;
+            padding-top: 1.2rem;
+        }
+        .signature-img img {
+            max-width: 280px;
+            border-radius: 12px;
+            box-shadow: 0 6px 12px rgba(0,0,0,0.1);
+        }
+        @media (max-width: 500px) {
+            .float-img {
+                float: none;
+                display: block;
+                margin: 0 auto 1rem;
+            }
+        }
+        .reply-content {
+            margin-top: 1rem;
+            padding-top: 1rem;
+            border-top: 1px dashed #c0b09a;
+            color: #5d4b3c;
+            font-style: italic;
+        }
+        .works-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 1rem;
+        }
+        .work-card {
+            background: #f0ebe4;
+            border-radius: 40px;
+            padding: 1rem 1.2rem;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: 0.1s;
+            border: 1px solid transparent;
+            text-align: center;
+        }
+        .work-card:hover {
+            background: #e4d9cd;
+            border-color: #a4856c;
+        }
+        .pagination {
+            display: flex;
+            justify-content: center;
+            gap: 0.5rem;
+            margin-top: 2rem;
+            flex-wrap: wrap;
+        }
+        .pagination button {
+            background: #f0ebe4;
+            border: 1px solid #b7a794;
+            border-radius: 40px;
+            padding: 0.5rem 1rem;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: 0.1s;
+            color: #3f3a33;
+        }
+        .pagination button.active {
+            background: #a5836a;
+            color: white;
+            border-color: #7e6653;
+        }
+        .pagination button:disabled {
+            opacity: 0.3;
+            cursor: default;
+        }
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(20, 15, 10, 0.7);
+            backdrop-filter: blur(5px);
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+            padding: 1.5rem;
+        }
+        .modal-card {
+            background: #fffcf8;
+            max-width: 550px;
+            width: 100%;
+            border-radius: 32px;
+            padding: 2rem 2rem;
+            box-shadow: 0 30px 50px rgba(0,0,0,0.5);
+            border: 1px solid #bb9f8b;
+            position: relative;
+        }
+        .modal-card h2 {
+            font-size: 2rem;
+            font-family: 'Times New Roman', serif;
+            color: #2e3e4b;
+            border-bottom: 1px solid #dac7b8;
+            padding-bottom: 0.3rem;
+            margin-bottom: 1.5rem;
+        }
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+        .form-group label {
+            display: block;
+            margin-bottom: 0.3rem;
+            color: #5d4b3c;
+            font-weight: 500;
+        }
+        .form-group input, .form-group textarea {
+            width: 100%;
+            padding: 0.8rem 1rem;
+            border: 1px solid #cec3b6;
+            border-radius: 30px;
+            font-size: 1rem;
+            background: white;
+        }
+        .form-group textarea {
+            border-radius: 20px;
+            resize: vertical;
+            min-height: 120px;
+        }
+        .form-actions {
+            display: flex;
+            gap: 1rem;
+            justify-content: flex-end;
+        }
+        .form-actions button {
+            background: #e7dfd5;
+            border: 1px solid #b7a794;
+            border-radius: 40px;
+            padding: 0.7rem 1.5rem;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: 0.1s;
+            color: #3f3a33;
+        }
+        .form-actions button.primary {
+            background: #a5836a;
+            color: white;
+            border-color: #7e6653;
+        }
+        .form-actions button:hover {
+            background: #dacfc1;
+        }
+        .form-actions button.primary:hover {
+            background: #8f7660;
+        }
+        .close-modal {
+            position: absolute;
+            top: 1.2rem; right: 1.5rem;
+            font-size: 2.2rem;
+            color: #957b66;
+            cursor: pointer;
+            background: transparent;
+            border: none;
+            width: 40px; height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+        }
+        .close-modal:hover {
+            background: #eedfd2;
+        }
+        .blog-footer {
+            background: #e6dfd6;
+            padding: 1.2rem 2.5rem;
+            font-size: 0.9rem;
+            color: #5d5147;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+        }
+        .post-btn {
+            background: #a5836a;
+            color: white;
+            border: 1px solid #7e6653;
+            border-radius: 40px;
+            padding: 0.7rem 1.5rem;
+            font-size: 1rem;
+            cursor: pointer;
+            margin-bottom: 1.5rem;
+            transition: 0.1s;
+            display: inline-block;
+        }
+        .post-btn:hover {
+            background: #8f7660;
+        }
+        @media (max-width: 800px) {
+            aside { width: 100%; border-right: none; border-bottom: 1px solid #ddd8ce; }
+            .blog-header { padding: 1.5rem; }
+        }
+        @media (max-width: 500px) {
+            .post-title { font-size: 1.5rem; }
+        }
+    </style>
+</head>
+<body>
+<div class="blog-wrapper">
+    <header class="blog-header">
+        <h1>紫苑継嗣 公式ブログ</h1>
+        <div class="subhead">—— 本格推理のその先へ</div>
+    </header>
+
+    <div class="layout">
+        <aside>
+            <div class="author-card">
+                <div class="author-avatar">紫</div>
+                <div class="author-name">紫苑 継嗣<br><small>シオンケイシ</small></div>
+                <div class="author-bio">
+                    2008年以本格推理小说出道。代表作《斜八角馆杀人事件》创造了侦探雪隐流。
+                </div>
+                <div class="author-stat">
+                    作家生涯 15年 │ 著作 16册 │ 雪隐系列 7部
+                </div>
+            </div>
+        </aside>
+
+        <main id="main-content">
+            <div class="page-nav">
+                <a id="navBlog" class="active">📝 博客</a>
+                <a id="navWorks">📚 作品</a>
+                <a id="navLetters">📬 读者来信</a>
+            </div>
+            <div id="contentContainer"></div>
+        </main>
+    </div>
+
+    <footer class="blog-footer">
+        <span>© 紫苑継嗣 / 2023.09 現在</span>
+        <span>since 2010</span>
+    </footer>
+</div>
+
+<!-- 作品详情模态框 -->
+<div id="workModal" class="modal">
+    <div class="modal-card">
+        <span class="close-modal" id="modalClose">&times;</span>
+        <h2 id="modalWorkTitle">作品名</h2>
+        <p id="modalWorkDesc">详细信息</p>
+    </div>
+</div>
+
+<!-- 投稿模态框 -->
+<div id="postModal" class="modal">
+    <div class="modal-card">
+        <span class="close-modal" id="postModalClose">&times;</span>
+        <h2>✍️ 给紫苑写信</h2>
+        <div class="form-group">
+            <label>昵称</label>
+            <input type="text" id="postName" placeholder="如何称呼您？" maxlength="30">
+        </div>
+        <div class="form-group">
+            <label>内容</label>
+            <textarea id="postContent" placeholder="写下你想说的话..."></textarea>
+        </div>
+        <div class="form-actions">
+            <button id="postCancel">取消</button>
+            <button class="primary" id="postSubmit">发送</button>
+        </div>
+    </div>
+</div>
+
+<script>
+    (function() {
+        // ---------- 作品数据 ----------
+        const works = {
+            "斜八角館殺人事件": `《斜八角馆杀人事件》
+这部本格推理作品讲述的是一起发生在倾斜建造的奇妙馆舍中的谋杀案件，侦探角色主人公雪隐流揭开了谜底。巧妙利用馆舍独特形状和地理条件设计的大胆诡计引发了广泛讨论。然而，与宏大的诡计和复杂的人际关系相反，凶手的动机——“为了财产和保险金杀死丈夫并伪装成自杀”——却显得过于微不足道，因此也引发了不少失望的批评声音。`,
+            "孤島十殺": `《孤岛十杀》
+十位男女被邀请到孤岛，随后接连死亡。完全封闭的环境下，凶手必定在幸存者中。本作将古典的“暴风雪山庄”模式与现代逻辑结合，呈现大胆的推理。`,
+            "星象館の惨劇": `《星象馆惨剧》
+拥有天象仪的科学馆内发生密室杀人。现场遗留的星图密码，由爱好天文的侦探雪隐流用星座知识破解。本格推理迷评价极高的一作。`,
+            "鏡の迷宮の定理": `《镜之迷宫定理》
+在镜面迷宫的游乐设施中发生不可能犯罪。受害者倒在镜中。利用多重镜像的错觉和心理诡计，通过数学思维解明真相。`,
+            "首吊り塔の秘密": `《首吊塔的秘密》
+村里古老的钟塔流传着“吊死鬼”传说。现代发生真正的吊死尸体，过去习俗与现代事件交错。雪隐流细致的推理大放异彩。`,
+            "雪隱流の帰還": `《雪隐流归来》
+时隔三年侦探雪隐流再度登场。这次挑战山庄连续杀人案。保持技巧性的同时，人物心理描写更加深入，获得系列粉丝新赞誉。`,
+            "幽霊船の論理": `《幽灵船逻辑》
+漂流到岸边的无人船上发现多具尸体，但船上的救生艇却消失了。不可能的状况下，雪隐流用航海知识和逻辑解开幽灵船之谜。`,
+            "死角の証明": `《死角的证明》
+美术馆内名画失窃，现场留下唯一死角。探偵雪隐流通过几何学与心理盲点，揭穿了完美不在场证明。`
+        };
+
+        // ---------- 图片数据 (base64 SVG) ----------
+        const penIcon = `data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%236d4c41' width='48px' height='48px'%3E%3Cpath d='M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25zM20.71 5.63l-2.34-2.34a1 1 0 0 0-1.41 0l-1.83 1.83 3.75 3.75 1.83-1.83a1 1 0 0 0 0-1.41z'/%3E%3C/svg%3E`;
+        const coffeeIcon = `data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%238B5A2B' width='48px' height='48px'%3E%3Cpath d='M18 5V4c0-1.1-.9-2-2-2H8c-1.1 0-2 .9-2 2v1H4c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2v-5c0-1.1-.9-2-2-2h-2v-2c0-1.1-.9-2-2-2h-2c-1.1 0-2 .9-2 2v2H8v-2c0-1.1-.9-2-2-2H4V5h14z'/%3E%3C/svg%3E`;
+        const bookIcon = `data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23423e3b' width='48px' height='48px'%3E%3Cpath d='M4 6H2v14c0 1.1.9 2 2 2h14v-2H4V6zm16-4H8c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm-2 9h-8V7h8v4z'/%3E%3C/svg%3E`;
+
+        // 签名图片：稿纸背景 + 手写体 "紫苑継嗣"
+        const signatureImage = `data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 120'%3E%3Crect width='300' height='120' fill='%23f9f4e9'/%3E%3Cline x1='20' y1='30' x2='280' y2='30' stroke='%23c0b0a0' stroke-width='1' stroke-dasharray='5 3' /%3E%3Cline x1='20' y1='50' x2='280' y2='50' stroke='%23c0b0a0' stroke-width='1' stroke-dasharray='5 3' /%3E%3Cline x1='20' y1='70' x2='280' y2='70' stroke='%23c0b0a0' stroke-width='1' stroke-dasharray='5 3' /%3E%3Cline x1='20' y1='90' x2='280' y2='90' stroke='%23c0b0a0' stroke-width='1' stroke-dasharray='5 3' /%3E%3Ctext x='40' y='80' font-family=''KaiTi'','楷体','SimKai' font-size='42' fill='%234a3c31'%3E紫苑継嗣%3C/text%3E%3C/svg%3E`;
+
+        // 图片数组用于随机插入
+        const iconImages = [penIcon, coffeeIcon, bookIcon];
+
+        // ---------- 隐藏文章 (不可更改) ----------
+        const hiddenPosts = [
+            {
+                title: "「开始」",
+                date: "2010-04-01",
+                full: `「开始」
+从责任编辑那里得到了宝贵建议，“稍微使用些工具向粉丝发布自己的信息会更好”，所以我开始写博客了。虽然我对这些东西不太擅长，但考虑到现代化的媒体，仅仅依靠采访或许确实很难被清楚地了解。这也许是一个好机会。
+责任编辑之前也曾建议我试着用电脑写稿。我认为作家必须具备适应能力，毕竟在我出道时，大多数作家已经不再在纸上写字了。然而，我就是无法适应用键盘写作……这与我的性格不合。因此，我至今仍然把厚厚的纸张交给责任编辑。每次他都露出明显的烦恼表情，但我依然固执己见。
+——不过，一条博客程度的文字，我觉得打起来不会太费劲，所以今后有空的时候我也会继续更新。大家请多多关照。
+<div class="signature-img"><img src="${signatureImage}" alt="紫苑継嗣签名"></div>`,
+                keywords: [],
+                hiddenRule: 'sortAsc'
+            },
+            {
+                title: "「关于我的作品」",
+                date: "2015-06-18",
+                full: `「关于我的作品」
+有时会有误解的人，但我并不排斥幻想作品。因为每个作家所创造的世界都有它自己的规则，只要遵循这些规则就可以了。 
+不过，在我们生活的世界里，这些东西并不存在。我相信这一点，而且我也没有沉迷于天马行空的幻想的兴趣。因此在我的作品世界里，我会彻底排除非现实的元素。我作品中的所有谜团都可以用逻辑来解释，谜团必须被解开。 
+没有违背理性的“超自然现象”或“奇迹”。连“运气”也是我想要排除的元素。`,
+                keywords: ["奇迹", "运气"],
+                hiddenRule: 'search'
+            },
+            {
+                title: "「约定」",
+                date: "2016-09-03",
+                full: `「约定」
+至此，从我出道以来一直照顾我，并在我的博客中多次出现的责任编辑新稻先生，将不再负责我的工作。 
+从今往后，我将负责带领新人 G 君。G 君，请多多指教。 
+新稻先生曾说过，希望有朝一日能再一起创作作品。我回应道：“在我停笔之前，请务必与我再度携手创作。”我会耐心期待那一天的到来。`,
+                keywords: ["新稻"],
+                hiddenRule: 'search'
+            }
+        ];
+
+        // ---------- 生成填充文章 (2010年5月 - 2023年9月10日，每月一篇，部分带图片) ----------
+        const fillerPosts = [];
+        const startYear = 2010, startMonth = 5;
+        const endYear = 2023, endMonth = 9;
+
+        // 日常标题库（用于其他月份）
+        const titleBase = [
+            "今日份咖啡", "旧稿重读", "散步偶得", "雨天随想", "深夜打字",
+            "编辑部的猫", "读书小记", "电影观后感", "新作瓶颈", "签售会回忆",
+            "旅途见闻", "童年往事", "关于诡计", "音乐推荐", "京都闲逛",
+            "老友相聚", "新刊预告", "雪隐小传", "秋日午后", "春寒料峭",
+            "夏日蝉鸣", "冬夜暖炉", "书房一角", "旧书店偶遇", "讲座后记",
+            "采访片段", "梦境记录", "失眠夜", "料理失败", "车站等车",
+            "收到礼物", "退稿经历", "获奖感言", "连载开始", "连载结束",
+            "角色命名", "封面设计", "校对工作", "重版出来", "读者见面",
+            "签名本", "电子书", "有声书", "海外版", "翻译的事",
+            "版税计算", "合同细节", "编辑争执", "温泉旅行", "登山小记",
+            "听雨", "品茶", "旧友来信", "新笔体验", "打字机保养"
+        ];
+
+        // 通用内容库（风格与标题匹配）
+        const contentTemplates = [
+            "今天在常去的咖啡馆写稿，老板推荐了埃塞俄比亚的豆子，酸度明亮。不知不觉写了三页，但回头一看全是对话，场景描写完全没动。",
+            "翻出五年前的旧稿，是一篇没发表的短篇。故事本身不差，但现在的自己一定能写得更好。犹豫要不要重写。",
+            "散步经过本愿寺，枫叶刚开始变色。想起《斜八角馆》里也写过类似的场景，当时是为了营造静谧的谋杀氛围。",
+            "雨下了一整天，索性放下工作重读了一遍《无人生还》。无论读多少次，结尾都令人惊叹。",
+            "凌晨三点突然醒来，脑子里冒出一个密室诡计的新变种。摸黑记在手机备忘录上，早上看时居然觉得可行。",
+            "编辑部的猫生了三只小猫，编辑发来照片，说取名让我来。我提议叫「雪隐」「流」和「斜八角」。",
+            "读完某本新出版的海外推理，诡计很新颖，但人物塑造稍弱。不禁思考本格与人性的平衡。",
+            "看了《记忆碎片》的重映，非线性叙事对推理创作很有启发。或许可以试试倒叙与插叙的结合。",
+            "新作卡在第三章，凶手的不在场证明太严密了，连我自己都找不到破绽。需要喝杯酒放空。",
+            "想起五年前大阪的签售会，有位读者拿着《孤岛十杀》让我写「祝早日找到真凶」。",
+            "上个月去了趟金泽，兼六园的静谧很适合构思死亡。回来后写了十五页，但全删了。",
+            "小时候父亲带我去看能剧，面具的表情在灯光下会变化。这种诡异感可以用在小说里。",
+            "最近在研究建筑学，特别是那种有暗门的古旧洋馆。真希望自己也能住在那样一间书房里。",
+            "收到读者来信，问雪隐流是否单身。我回信说：「侦探的爱情往往都是悲剧。」",
+            "去京都闲逛，在下鸭神社附近遇到一位老人，他居然读过我所有的书，还指出《斜八角馆》里的一处地理错误。",
+            "和大学时代的推理社团朋友聚餐，聊起当年一起构思诡计的夜晚。如今有人当编辑，有人转行，只有我还留在推理圈。",
+            "新刊《雪隐流归来》的封面刚收到，深蓝色调配上雪景，很有冬日的孤寂感。",
+            "整理旧稿时发现一个废弃的开头：「侦探雪隐流从未真正恋爱，直到遇见那位自称凶手的女人。」",
+            "秋天最适合喝红茶配栗子蛋糕。写稿累了就望向窗外的银杏，叶子已经黄了一半。",
+            "春寒料峭，暖气还没停。裹着毯子打字，效率出奇地高，一天写了五千字。",
+            "夏日的蝉鸣吵得无法思考，只好戴上耳机听白噪音。居然构思出一个海岛连续杀人事件。",
+            "冬夜围炉，翻出十年前出版的初版书，纸张已经泛黄。时间过得真快。",
+            "把书房的书架重新整理，发现一本绝版的卡尔小说，扉页还有当年自己的笔记。",
+            "偶然路过一家旧书店，老板居然认得我，说店里一直陈列着我的书。感动。",
+            "受邀去大学做了一场讲座，主题是「本格推理的现在与未来」。提问环节有个学生问：「您相信天才吗？」",
+            "接受杂志采访，记者问：「写作时最看重什么？」我说：「逻辑必须严密，但情感可以模糊。」",
+            "昨晚梦见自己成了侦探，在现场发现了凶手的指纹，但醒来后发现那其实是咖啡渍。",
+            "失眠的夜里，会把过去所有小说的诡计在脑海里过一遍，像放电影一样。",
+            "今天尝试做咖喱，结果盐放多了。就像小说里动机过强，会破坏平衡。",
+            "在车站等车时，看到一位女士的伞很像凶器。职业病又犯了。",
+            "收到粉丝送的定制书签，上面刻着「真相只有一个」。正好用在手稿里。",
+            "刚出道时退稿无数，最惨的一年被退八次。现在家里还保留着那些退稿信。",
+            "《斜八角馆》获得推理小说奖那年，在颁奖晚宴上紧张得打翻了酒杯。",
+            "新作开始在杂志上连载，每月写一章。这种感觉像在走钢丝，不敢松懈。",
+            "连载终于结束了，最后一章写完后长舒一口气。可以休息两周了。",
+            "给新角色起名字时，翻了半天的姓氏字典。最后决定用「雪隐」的变体。",
+            "新书的封面设计改了五版，终于满意了。设计师很有耐心。",
+            "校对真是个折磨人的工作，同一个字要看几十遍，到最后都不认识了。",
+            "《孤岛十杀》加印了，编辑说销量超出预期。高兴之余又担心下一本。",
+            "周末参加了一场读者见面会，有个小女孩说长大后想当推理作家。",
+            "给读者签书时，有人要求写「祝早日找到真相」。",
+            "电子书上架了，销量还不错。但自己还是更喜欢纸质书的质感。",
+            "作品被改编成有声书，听过一段，配音演员的声音很有侦探气质。",
+            "《幽灵船逻辑》要出韩文版了，对方发来封面，很有东方韵味。",
+            "法国出版社发来翻译稿，法语读起来意外地优雅。",
+            "收到版税明细，比预想的多一点。打算请编辑吃顿饭。",
+            "今天签了新的合同，是关于短篇集的。终于可以写那些积攒的小点子了。",
+            "和编辑因为某个段落的删减争执了半小时，最后还是各退一步。",
+            "去箱根泡温泉，边泡边想诡计，差点把笔记本掉进水里。",
+            "登山途中遇到一座废弃的小屋，很像小说里的犯罪现场。拍了几张照片。",
+            "下雨天最适合窝在家里听黑胶唱片，最近迷上了爵士乐。",
+            "收到一位老友的信，他还在坚持写纯文学，说羡慕我有读者群。",
+            "新买的钢笔很好写，墨水流畅。决定以后都用它写初稿。",
+            "古董打字机需要保养了，送去店里维修，老板说这台机子有七十年历史。"
+        ];
+
+        // 先处理2023年9月的几篇
+        fillerPosts.push({
+            title: "「九月读书笔记」",
+            date: "2023-09-05",
+            full: "最近在读一本关于密室诡计发展史的书，从爱伦·坡到现代，梳理了各种经典手法。读到卡尔的部分，忍不住把《三口棺材》又翻出来重读。密室讲义果然是本格推理的圣经。"
+        });
+        fillerPosts.push({
+            title: "「夏日终曲」",
+            date: "2023-09-01",
+            full: "九月了，夏天的蝉鸣渐渐消失。这个夏天写得不多，但构思了几个有意思的短篇梗概。秋天是适合写作的季节，希望效率能高一些。"
+        });
+        fillerPosts.push({
+            title: "「新笔」",
+            date: "2023-08-15",
+            full: "朋友送了一支钢笔，笔尖顺滑，写起来很舒服。用新笔誊抄了《斜八角馆》的一段，发现手写和打字的感觉完全不同，似乎更能进入故事的氛围。"
+        });
+
+        // 然后从2010年5月到2023年8月，每月一篇
+        for (let year = startYear; year <= 2023; year++) {
+            let monthStart = (year === startYear) ? startMonth : 1;
+            let monthEnd = (year === 2023) ? 8 : 12; // 2023年只到8月
+            for (let month = monthStart; month <= monthEnd; month++) {
+                if (year === 2023 && month === 9) continue;
+                const day = 15;
+                const dateStr = `${year}-${month.toString().padStart(2,'0')}-${day.toString().padStart(2,'0')}`;
+                const titleIndex = (year * 12 + month) % titleBase.length;
+                const title = `「${titleBase[titleIndex]}」`;
+                let content = contentTemplates[titleIndex % contentTemplates.length] + " 记于" + year + "年" + month + "月。";
+                
+                // 随机插入图片（大约30%的概率）
+                if (Math.random() < 0.3) {
+                    const randomIcon = iconImages[Math.floor(Math.random() * iconImages.length)];
+                    content += `<br><br><img src="${randomIcon}" style="width:40px; height:40px; opacity:0.7;" alt="icon">`;
+                }
+                
+                fillerPosts.push({
+                    title: title,
+                    date: dateStr,
+                    full: content
+                });
+            }
+        }
+
+        // ---------- 读者来信生成 (日期不超过2023-09-10，提问与回复对应) ----------
+        const questionTemplates = [
+            { text: "我很喜欢《斜八角馆》的诡计，想请教您是如何想到这样的建筑设定的？", category: "建筑" },
+            { text: "雪隐流侦探有没有原型人物呢？总觉得他有一种独特的气质。", category: "人物" },
+            { text: "新作《幽灵船逻辑》里的航海知识非常专业，您为此做了很多研究吧？", category: "研究" },
+            { text: "什么时候会有签售会？希望能有机会当面请教。", category: "活动" },
+            { text: "您的作品里逻辑性很强，但人物感情也很细腻，是如何平衡的？", category: "平衡" },
+            { text: "推荐一些您喜欢的推理小说吧。", category: "推荐" },
+            { text: "《孤岛十杀》的结局让我震撼，那个凶手我完全没猜到。", category: "评价" },
+            { text: "我是一名写作爱好者，想请教如何设计不在场证明诡计。", category: "写作技巧" },
+            { text: "您的博客虽然更新不多，但每篇都让人感受到创作的热情。", category: "鼓励" },
+            { text: "《镜之迷宫定理》里的数学理论是真的可以实现吗？", category: "科学" },
+            { text: "期待雪隐流的下一部作品！", category: "期待" },
+            { text: "您的作品在日本推理界独树一帜，希望继续坚持本格风格。", category: "风格" },
+            { text: "《首吊塔的秘密》里关于村庄习俗的描写很真实，是有原型吗？", category: "民俗" },
+            { text: "有时觉得您的作品像智力游戏，读完后还想再读一遍。", category: "感受" },
+            { text: "请问《斜八角馆》会有续作吗？", category: "续作" },
+            { text: "很喜欢您在博客里分享的创作日常。", category: "日常" },
+            { text: "《死角的证明》里那个伪造成自杀的手法，现实中真的可行吗？", category: "现实" },
+            { text: "希望您能多写一些关于写作技巧的文章。", category: "建议" },
+            { text: "您的作品陪伴我度过了很多时光，感谢。", category: "感谢" },
+            { text: "下次来关西办活动的话，我一定去参加。", category: "支持" }
+        ];
+
+        const replyMap = {
+            "建筑": ["建筑诡计确实是我花最多心思设计的部分，参考了一些建筑学书籍。", "倾斜的设定其实源于一次参观美术馆的灵感。", "结构上借鉴了江户川乱步的《阁楼里的散步者》。"],
+            "人物": ["雪隐流并没有特定的原型，但可能融合了几位我尊敬的前辈侦探的影子。", "他的性格是慢慢形成的，最初只是一个解谜工具。", "有人说是我的自画像，但我没那么聪明。"],
+            "研究": ["为了写航海部分我特地咨询了渔船船长，还读了航海日志。", "研究这些很有趣，自己也学到了很多。", "资料堆了半米高，写出来可能只用了一页。"],
+            "活动": ["目前暂无签售计划，若有消息会在博客公布。", "上次签售太紧张，需要缓几年。", "如果有机会，我会提前通知大家。"],
+            "平衡": ["平衡逻辑与情感是我一直在探索的方向，有时也会失控。", "写完初稿后会让妻子读一遍，她总能指出哪里情感不足。", "推理小说也是小说，人物必须鲜活。"],
+            "推荐": ["最近在读卡尔和奎因，都是经典。", "推荐东野圭吾的《恶意》，虽然不那么本格，但人性刻画深刻。", "早坂吝的作品很有趣，可以试试。"],
+            "评价": ["很高兴您能喜欢那个结局，我自己也很满意。", "那个诡计其实是被编辑逼出来的。", "原本的结局更黑暗，后来改了。"],
+            "写作技巧": ["不在场证明诡计需要从时间与空间的双重角度考虑。", "多研究火车时刻表会有帮助。", "有时候最简单的反而是最有效的。"],
+            "鼓励": ["谢谢您的关注，我会尽量多更新。", "忙的时候确实顾不上，但看到留言就又有动力了。", "你的鼓励是我坚持下去的理由。"],
+            "科学": ["理论上是可行的，但需要非常精确的条件。", "我咨询过数学教授，他说在理想情况下可以实现。", "科学要为诡计服务，不用太较真。"],
+            "期待": ["新作已经在构思中，争取明年和大家见面。", "雪隐流还会回来的，放心。", "我也很期待能写出更好的故事。"],
+            "风格": ["感谢鼓励，我会继续坚持本格路线。", "风格是自己长出来的，不是硬拗的。", "只要还有一个人喜欢，我就会写下去。"],
+            "民俗": ["村庄习俗参考了一些民俗学资料，但大部分是虚构的。", "确实有原型，我去当地采访过老人。", "那些习俗其实是我小时候听来的故事。"],
+            "感受": ["能让您反复阅读是我的荣幸。", "这样的评价比获奖更让我高兴。", "说明诡计经得起推敲，我很欣慰。"],
+            "续作": ["目前没有续作计划，但不排除未来可能。", "《斜八角馆》的世界观可以扩展，也许会有。", "等我老了再写一本前传。"],
+            "日常": ["谢谢，日常的灵感往往来自不起眼的小事。", "写作就像生活，点点滴滴都能变成故事。", "我会继续记录这些碎片。"],
+            "现实": ["理论上可行，但需要非常周密的计划。", "我尽量让手法现实，但现实中没人会这么干。", "可行是可行，但风险太大。"],
+            "建议": ["好的，我会考虑多分享一些技巧。", "写作技巧说起来容易做起来难。", "也许可以开个专栏，但怕没人看。"],
+            "感谢": ["感谢您一直以来的支持。", "有你们在，我才走得下去。", "能陪伴你的时光是我的幸福。"],
+            "支持": ["期待与您见面。", "如果有机会去关西，一定通知大家。", "感谢你的热情。"],
+        };
+
+        const letters = [];
+        const letterSenders = [
+            "大阪的推理迷", "京都的读者", "名古屋的书迷", "福冈的学生", "札幌的上班族",
+            "横滨的主妇", "神户的老人", "仙台的青年", "广岛的爱书人", "冲绳的粉丝",
+            "匿名希望", "书迷K", "读者S", "推理爱好者A", "本格派支持者",
+            "雪隐迷", "新作期待者", "长期读者", "偶然路过", "忠实粉丝"
+        ];
+
+        // 生成40封来信，日期均不超过2023-09-10
+        for (let i = 0; i < 40; i++) {
+            let year = 2015 + Math.floor(Math.random() * 9);
+            let month = Math.floor(Math.random() * 12) + 1;
+            let day = Math.floor(Math.random() * 28) + 1;
+            if (year === 2023) {
+                if (month > 9) {
+                    month = 9;
+                    day = Math.min(day, 10);
+                } else if (month === 9 && day > 10) {
+                    day = 10;
+                }
+            }
+            const dateStr = `${year}-${month.toString().padStart(2,'0')}-${day.toString().padStart(2,'0')}`;
+            const sender = letterSenders[Math.floor(Math.random() * letterSenders.length)];
+            const qIndex = Math.floor(Math.random() * questionTemplates.length);
+            const question = questionTemplates[qIndex];
+            const content = question.text;
+            const category = question.category;
+            const possibleReplies = replyMap[category] || ["感谢您的来信。"];
+            const reply = possibleReplies[Math.floor(Math.random() * possibleReplies.length)];
+
+            letters.push({
+                title: `来自 ${sender} 的来信`,
+                date: dateStr,
+                full: content,
+                reply: `—— 紫苑：${reply}`
+            });
+        }
+
+        letters.sort((a,b) => new Date(b.date) - new Date(a.date));
+
+        // ---------- 状态 ----------
+        let currentView = 'blog';
+        let currentSort = 'desc';
+        let currentSearch = '';
+        let currentPage = 1;
+        const pageSize = 10;
+
+        const contentContainer = document.getElementById('contentContainer');
+        const navBlog = document.getElementById('navBlog');
+        const navWorks = document.getElementById('navWorks');
+        const navLetters = document.getElementById('navLetters');
+        const modal = document.getElementById('workModal');
+        const modalTitle = document.getElementById('modalWorkTitle');
+        const modalDesc = document.getElementById('modalWorkDesc');
+        const closeModal = document.getElementById('modalClose');
+
+        // 投稿模态框元素
+        const postModal = document.getElementById('postModal');
+        const postModalClose = document.getElementById('postModalClose');
+        const postName = document.getElementById('postName');
+        const postContent = document.getElementById('postContent');
+        const postCancel = document.getElementById('postCancel');
+        const postSubmit = document.getElementById('postSubmit');
+
+        function closePostModal() {
+            postModal.style.display = 'none';
+            postName.value = '';
+            postContent.value = '';
+        }
+
+        function openPostModal() {
+            postModal.style.display = 'flex';
+        }
+
+        function getReplyForContent(content) {
+            const lower = content.toLowerCase();
+            if (lower.includes('斜八角馆')) {
+                return replyMap["建筑"][Math.floor(Math.random() * replyMap["建筑"].length)];
+            } else if (lower.includes('雪隐流') || lower.includes('雪隐')) {
+                return replyMap["人物"][Math.floor(Math.random() * replyMap["人物"].length)];
+            } else if (lower.includes('幽灵船') || lower.includes('航海')) {
+                return replyMap["研究"][Math.floor(Math.random() * replyMap["研究"].length)];
+            } else if (lower.includes('签售') || lower.includes('见面')) {
+                return replyMap["活动"][Math.floor(Math.random() * replyMap["活动"].length)];
+            } else if (lower.includes('逻辑') || lower.includes('平衡')) {
+                return replyMap["平衡"][Math.floor(Math.random() * replyMap["平衡"].length)];
+            } else if (lower.includes('推荐') || lower.includes('书单')) {
+                return replyMap["推荐"][Math.floor(Math.random() * replyMap["推荐"].length)];
+            } else if (lower.includes('结局') || lower.includes('凶手')) {
+                return replyMap["评价"][Math.floor(Math.random() * replyMap["评价"].length)];
+            } else if (lower.includes('写作') || lower.includes('技巧') || lower.includes('诡计')) {
+                return replyMap["写作技巧"][Math.floor(Math.random() * replyMap["写作技巧"].length)];
+            } else if (lower.includes('博客') || lower.includes('更新')) {
+                return replyMap["鼓励"][Math.floor(Math.random() * replyMap["鼓励"].length)];
+            } else if (lower.includes('数学') || lower.includes('理论')) {
+                return replyMap["科学"][Math.floor(Math.random() * replyMap["科学"].length)];
+            } else if (lower.includes('期待') || lower.includes('新作')) {
+                return replyMap["期待"][Math.floor(Math.random() * replyMap["期待"].length)];
+            } else if (lower.includes('风格') || lower.includes('本格')) {
+                return replyMap["风格"][Math.floor(Math.random() * replyMap["风格"].length)];
+            } else if (lower.includes('习俗') || lower.includes('民俗')) {
+                return replyMap["民俗"][Math.floor(Math.random() * replyMap["民俗"].length)];
+            } else if (lower.includes('智力') || lower.includes('游戏')) {
+                return replyMap["感受"][Math.floor(Math.random() * replyMap["感受"].length)];
+            } else if (lower.includes('续作') || lower.includes('第二部')) {
+                return replyMap["续作"][Math.floor(Math.random() * replyMap["续作"].length)];
+            } else if (lower.includes('日常') || lower.includes('分享')) {
+                return replyMap["日常"][Math.floor(Math.random() * replyMap["日常"].length)];
+            } else if (lower.includes('现实') || lower.includes('可行')) {
+                return replyMap["现实"][Math.floor(Math.random() * replyMap["现实"].length)];
+            } else if (lower.includes('感谢') || lower.includes('谢谢')) {
+                return replyMap["感谢"][Math.floor(Math.random() * replyMap["感谢"].length)];
+            } else if (lower.includes('支持') || lower.includes('加油')) {
+                return replyMap["支持"][Math.floor(Math.random() * replyMap["支持"].length)];
+            } else {
+                const generalReplies = [
+                    "感谢您的留言，我会继续努力。",
+                    "收到您的来信，很受鼓舞。",
+                    "谢谢您的支持，欢迎常来。",
+                    "您的意见对我很重要，感谢。",
+                    "很高兴收到您的消息，祝好。"
+                ];
+                return generalReplies[Math.floor(Math.random() * generalReplies.length)];
+            }
+        }
+
+        function submitPost() {
+            const name = postName.value.trim();
+            const content = postContent.value.trim();
+            if (!name) {
+                alert('请输入昵称');
+                return;
+            }
+            if (!content) {
+                alert('请输入内容');
+                return;
+            }
+            const dateStr = "2023-09-10";
+            const reply = getReplyForContent(content);
+            const newLetter = {
+                title: `来自 ${name} 的来信`,
+                date: dateStr,
+                full: content,
+                reply: `—— 紫苑：${reply}`
+            };
+            letters.unshift(newLetter);
+            letters.sort((a,b) => new Date(b.date) - new Date(a.date));
+            if (currentView === 'letters') {
+                currentPage = 1;
+                renderLettersView();
+            }
+            closePostModal();
+        }
+
+        postModalClose.addEventListener('click', closePostModal);
+        postCancel.addEventListener('click', closePostModal);
+        window.addEventListener('click', (e) => {
+            if (e.target === postModal) closePostModal();
+        });
+        postSubmit.addEventListener('click', submitPost);
+
+        function fillerMatchesSearch(post, searchTerm) {
+            if (!searchTerm) return true;
+            const lowerTerm = searchTerm.toLowerCase();
+            return post.title.toLowerCase().includes(lowerTerm) || post.full.toLowerCase().includes(lowerTerm);
+        }
+
+        function hiddenShouldShow(post, searchTerm) {
+            if (!searchTerm) return false;
+            const lowerTerm = searchTerm.toLowerCase().trim();
+            if (post.hiddenRule === 'search') {
+                return post.keywords && post.keywords.some(kw => kw.toLowerCase() === lowerTerm);
+            }
+            return false;
+        }
+
+        function getVisibleBlogPosts() {
+            let visible = [];
+            fillerPosts.forEach(p => {
+                if (fillerMatchesSearch(p, currentSearch)) visible.push(p);
+            });
+            hiddenPosts.forEach(post => {
+                if (post.hiddenRule === 'sortAsc') {
+                    if (currentSort === 'asc') visible.push(post);
+                } else if (post.hiddenRule === 'search') {
+                    if (hiddenShouldShow(post, currentSearch)) visible.push(post);
+                }
+            });
+            visible.sort((a, b) => {
+                const dateA = new Date(a.date).getTime();
+                const dateB = new Date(b.date).getTime();
+                return currentSort === 'desc' ? dateB - dateA : dateA - dateB;
+            });
+            return visible;
+        }
+
+        function renderBlogView() {
+            const allVisible = getVisibleBlogPosts();
+            const totalPages = Math.ceil(allVisible.length / pageSize);
+            if (currentPage > totalPages) currentPage = totalPages || 1;
+            const start = (currentPage - 1) * pageSize;
+            const end = start + pageSize;
+            const pagePosts = allVisible.slice(start, end);
+
+            let html = `
+                <div class="toolbar">
+                    <div class="search-box">
+                        <input type="text" id="searchInput" placeholder="搜索博客内容..." value="${currentSearch}">
+                    </div>
+                    <div class="sort-btn" id="sortBtn">${currentSort === 'desc' ? '▼ 最新优先' : '▲ 最早优先'}</div>
+                </div>
+                <div class="hint" id="searchHint">${currentSearch ? `「${currentSearch}」的搜索结果 (共${allVisible.length}篇)` : ''}</div>
+                <div id="blogPostList"></div>
+                <div class="pagination" id="pagination"></div>
+            `;
+            contentContainer.innerHTML = html;
+
+            const blogPostList = document.getElementById('blogPostList');
+            if (pagePosts.length === 0) {
+                blogPostList.innerHTML = '<p style="color:#9a8b7b; padding:1rem;">没有符合条件的文章。</p>';
+            } else {
+                let postsHtml = '';
+                pagePosts.forEach(post => {
+                    const d = new Date(post.date);
+                    const formattedDate = `${d.getFullYear()}年${(d.getMonth()+1).toString().padStart(2,'0')}月${d.getDate().toString().padStart(2,'0')}日`;
+                    postsHtml += `
+                        <div class="blog-post">
+                            <div class="post-header">
+                                <span class="post-title">${post.title}</span>
+                                <span class="post-date">${formattedDate}</span>
+                            </div>
+                            <div class="post-full">${post.full.replace(/\n/g, '<br>')}</div>
+                        </div>
+                    `;
+                });
+                blogPostList.innerHTML = postsHtml;
+
+                document.querySelectorAll('.blog-post .post-title').forEach(title => {
+                    title.addEventListener('click', (e) => {
+                        const full = e.target.closest('.blog-post').querySelector('.post-full');
+                        full.classList.toggle('show');
+                    });
+                });
+            }
+
+            const paginationDiv = document.getElementById('pagination');
+            let pagesHtml = '';
+            if (totalPages > 1) {
+                pagesHtml += `<button ${currentPage === 1 ? 'disabled' : ''} id="prevPage">◀ 上一页</button>`;
+                for (let i = 1; i <= totalPages; i++) {
+                    pagesHtml += `<button class="${i === currentPage ? 'active' : ''}" data-page="${i}">${i}</button>`;
+                }
+                pagesHtml += `<button ${currentPage === totalPages ? 'disabled' : ''} id="nextPage">下一页 ▶</button>`;
+            }
+            paginationDiv.innerHTML = pagesHtml;
+
+            if (totalPages > 1) {
+                document.querySelectorAll('.pagination button[data-page]').forEach(btn => {
+                    btn.addEventListener('click', () => {
+                        const page = parseInt(btn.getAttribute('data-page'), 10);
+                        if (page !== currentPage) {
+                            currentPage = page;
+                            renderBlogView();
+                        }
+                    });
+                });
+                document.getElementById('prevPage')?.addEventListener('click', () => {
+                    if (currentPage > 1) {
+                        currentPage--;
+                        renderBlogView();
+                    }
+                });
+                document.getElementById('nextPage')?.addEventListener('click', () => {
+                    if (currentPage < totalPages) {
+                        currentPage++;
+                        renderBlogView();
+                    }
+                });
+            }
+
+            const searchInput = document.getElementById('searchInput');
+            const sortBtn = document.getElementById('sortBtn');
+            searchInput.addEventListener('input', (e) => {
+                currentSearch = e.target.value;
+                currentPage = 1;
+                renderBlogView();
+            });
+            sortBtn.addEventListener('click', () => {
+                currentSort = currentSort === 'desc' ? 'asc' : 'desc';
+                currentPage = 1;
+                renderBlogView();
+            });
+        }
+
+        function renderWorksView() {
+            let html = '<div class="works-grid">';
+            for (let key in works) {
+                html += `<div class="work-card" data-work="${key}">『${key}』</div>`;
+            }
+            html += '</div>';
+            contentContainer.innerHTML = html;
+
+            document.querySelectorAll('.work-card').forEach(card => {
+                card.addEventListener('click', () => {
+                    const workKey = card.getAttribute('data-work');
+                    modalTitle.innerText = workKey;
+                    modalDesc.innerText = works[workKey];
+                    modal.style.display = 'flex';
+                });
+            });
+        }
+
+        function renderLettersView() {
+            const allLetters = letters;
+            const totalPages = Math.ceil(allLetters.length / pageSize);
+            if (currentPage > totalPages) currentPage = totalPages || 1;
+            const start = (currentPage - 1) * pageSize;
+            const end = start + pageSize;
+            const pageLetters = allLetters.slice(start, end);
+
+            let html = `
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
+                    <h2 style="font-size:1.5rem; font-weight:400;">读者来信</h2>
+                    <button class="post-btn" id="openPostModalBtn">✍️ 投稿</button>
+                </div>
+                <div id="lettersList"></div>
+                <div class="pagination" id="lettersPagination"></div>
+            `;
+            contentContainer.innerHTML = html;
+
+            document.getElementById('openPostModalBtn').addEventListener('click', openPostModal);
+
+            const lettersList = document.getElementById('lettersList');
+            if (pageLetters.length === 0) {
+                lettersList.innerHTML = '<p style="color:#9a8b7b; padding:1rem;">暂无来信。</p>';
+            } else {
+                let lettersHtml = '';
+                pageLetters.forEach(letter => {
+                    const d = new Date(letter.date);
+                    const formattedDate = `${d.getFullYear()}年${(d.getMonth()+1).toString().padStart(2,'0')}月${d.getDate().toString().padStart(2,'0')}日`;
+                    lettersHtml += `
+                        <div class="letter-item">
+                            <div class="post-header">
+                                <span class="post-title">${letter.title}</span>
+                                <span class="post-date">${formattedDate}</span>
+                            </div>
+                            <div class="post-full">
+                                <p>${letter.full}</p>
+                                <div class="reply-content">${letter.reply}</div>
+                            </div>
+                        </div>
+                    `;
+                });
+                lettersList.innerHTML = lettersHtml;
+
+                document.querySelectorAll('.letter-item .post-title').forEach(title => {
+                    title.addEventListener('click', (e) => {
+                        const full = e.target.closest('.letter-item').querySelector('.post-full');
+                        full.classList.toggle('show');
+                    });
+                });
+            }
+
+            const paginationDiv = document.getElementById('lettersPagination');
+            let pagesHtml = '';
+            if (totalPages > 1) {
+                pagesHtml += `<button ${currentPage === 1 ? 'disabled' : ''} id="prevPage">◀ 上一页</button>`;
+                for (let i = 1; i <= totalPages; i++) {
+                    pagesHtml += `<button class="${i === currentPage ? 'active' : ''}" data-page="${i}">${i}</button>`;
+                }
+                pagesHtml += `<button ${currentPage === totalPages ? 'disabled' : ''} id="nextPage">下一页 ▶</button>`;
+            }
+            paginationDiv.innerHTML = pagesHtml;
+
+            if (totalPages > 1) {
+                document.querySelectorAll('#lettersPagination button[data-page]').forEach(btn => {
+                    btn.addEventListener('click', () => {
+                        const page = parseInt(btn.getAttribute('data-page'), 10);
+                        if (page !== currentPage) {
+                            currentPage = page;
+                            renderLettersView();
+                        }
+                    });
+                });
+                document.getElementById('prevPage')?.addEventListener('click', () => {
+                    if (currentPage > 1) {
+                        currentPage--;
+                        renderLettersView();
+                    }
+                });
+                document.getElementById('nextPage')?.addEventListener('click', () => {
+                    if (currentPage < totalPages) {
+                        currentPage++;
+                        renderLettersView();
+                    }
+                });
+            }
+        }
+
+        function switchView(view) {
+            currentView = view;
+            currentPage = 1;
+            if (view === 'blog') {
+                navBlog.classList.add('active');
+                navWorks.classList.remove('active');
+                navLetters.classList.remove('active');
+                renderBlogView();
+            } else if (view === 'works') {
+                navWorks.classList.add('active');
+                navBlog.classList.remove('active');
+                navLetters.classList.remove('active');
+                renderWorksView();
+            } else {
+                navLetters.classList.add('active');
+                navBlog.classList.remove('active');
+                navWorks.classList.remove('active');
+                renderLettersView();
+            }
+        }
+
+        navBlog.addEventListener('click', () => switchView('blog'));
+        navWorks.addEventListener('click', () => switchView('works'));
+        navLetters.addEventListener('click', () => switchView('letters'));
+
+        closeModal.addEventListener('click', () => {
+            modal.style.display = 'none';
+        });
+        window.addEventListener('click', (e) => {
+            if (e.target === modal) modal.style.display = 'none';
+        });
+
+        switchView('blog');
+    })();
+</script>
+</body>
+</html>
